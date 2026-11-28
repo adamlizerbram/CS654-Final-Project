@@ -6,3 +6,17 @@ From github.com:adamlizerbram/CS654-Final-Project
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 /home/jovyan/CS654-Track5-Runner/models/final/dqn_seed0.zip: OK
 Source revision: 0423d1eaaa186b9cac9b7880d63995f7c60e3885
+DQN checkpoint: /home/jovyan/CS654-Track5-Runner/models/final/dqn_seed0.zip; fine-tuned Laya: /home/jovyan/CS654-Track5-Runner/models/final/laya-highway
+DQN loaded
+Fine-tuned Laya and shield loaded; observation/action spaces match
+Q ranking: [(2, 'LANE_RIGHT', 4.756374), (3, 'FASTER', 4.409045), (4, 'SLOWER', 4.406309), (1, 'IDLE', 4.32934), (0, 'LANE_LEFT', 4.107225)]
+Initial preferred=2(LANE_RIGHT) threshold=0.5
+decision=1 legal=[1, 2, 3, 4] scored=[('LANE_RIGHT', 0.0312)] selected=2(LANE_RIGHT) override=False fallback=False
+decision=1 legal=[1, 2, 3, 4] scored=[('LANE_RIGHT', 0.0312)] selected=2(LANE_RIGHT) override=False fallback=False
+decision=2 legal=[1, 0, 2, 3, 4] scored=[('LANE_RIGHT', 0.029)] selected=2(LANE_RIGHT) override=False fallback=False
+decision=3 legal=[1, 0, 3, 4] scored=[('FASTER', 0.0253)] selected=3(FASTER) override=False fallback=False
+decision=4 legal=[1, 0, 4] scored=[('SLOWER', 0.0208)] selected=4(SLOWER) override=False fallback=False
+decision=5 legal=[1, 0, 3, 4] scored=[('SLOWER', 0.02)] selected=4(SLOWER) override=False fallback=False
+EVALUATION ROW: {'method': 'shield_finetuned', 'model_seed': 0, 'env_seed': 100000, 'crashed': 0, 'steps': 30, 'avg_speed': 22.8586, 'distance': 686.5887, 'reward': 23.2177, 'threshold': 0.5, 'overrides': 16}
+EPISODE TRACE: {'decisions': 30, 'overrides': 16, 'fallbacks': 0}
+RESULT PASS: real model loading, Q ranking, legal actions, Laya scores and evaluator
