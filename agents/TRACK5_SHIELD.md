@@ -16,8 +16,10 @@ a finite score in [0, 1]. The default Laya adapter uses the shared
 unsafe score. The merged Laya driving agent provides action choices, not a
 shield score API.
 
-The shield orders legal actions by descending Q-value, breaking ties by action
-ID, then selects the first with score <= threshold. If none pass, it selects
+The DQN ranks legal actions by Q-value, and Laya scores the estimated risk of
+each candidate in that order. The shield selects the first action with unsafe
+score <= threshold; lower thresholds filter more strictly. Ties in Q-value are
+broken by action ID. If none pass, the shield selects
 the lowest estimated risk, with Q rank breaking ties. It counts a change from
 the DQN's unrestricted preferred action as an override, including when that
 action is unavailable. A fallback or override does not prove safety or a
@@ -69,9 +71,11 @@ benchmark.
 ## Matched real-model diagnostic
 
 On the SDSU JupyterHub cluster, the same source revision ran 150 episodes using `highway-fast-v0`:
-three trained DQN checkpoints (`dqn_seed0.zip`, `dqn_seed1.zip`, and
-`dqn_seed2.zip`), each paired with the same ten environment seeds
-`100000–100009` in five conditions. These were DQN alone, the zero-shot Laya
+three independently trained DQN checkpoints (training seeds 0, 1 and 2), each
+paired with the same ten HighwayEnv seeds `100000–100009` in five driving
+configurations: 30 episodes per configuration and 150 total. Matching initial
+seeds supports comparison across configurations while varying the trained DQN
+policy. The configurations were DQN alone, the zero-shot Laya
 shield at 0.50, and the fine-tuned Laya shield at 0.05, 0.50, and 0.95.
 The job verified the checkpoint hashes and real-model interfaces, legal
 actions, threshold decisions, fallback and override tracking, episode records,
@@ -88,9 +92,23 @@ and all 150 unique condition/checkpoint/seed keys. It exited successfully.
 These rates pool 30 episodes per condition; override rate is the mean of
 episode-level rates. The zero-shot condition had more collisions and fallback
 events than the fine-tuned conditions in this sample. All three fine-tuned
-thresholds had two collisions, with small differences in the other metrics.
-Fallbacks are counts from temporary instrumentation, not shared schema fields.
+thresholds had two collisions, both for DQN checkpoint 1 at evaluation seeds
+100000 and 100003. Equal collision outcomes do not establish identical
+trajectories or equivalent performance: speed, reward, override rates and
+fallback counts differ. An override is a selected action different from the
+DQN's unrestricted preferred action; a fallback occurs when all legal actions
+scored above the threshold and the shield selects the lowest-risk candidate.
+Fallbacks are total counts from temporary instrumentation, not shared schema fields.
 Neither an override nor a fallback establishes that a collision was prevented.
+
+Thresholds 0.05, 0.50 and 0.95 represent strict, intermediate and permissive
+filtering. In a separate small real-model scoring sample, 12 of 14 fine-tuned
+unsafe-action scores were at or below 0.05 and two were at or above 0.95.
+This concentration near the extremes motivated testing boundary thresholds
+and may limit how often intermediate thresholds change decisions; it does not
+establish why individual episode outcomes match. The existing
+[threshold-acceptance figure](https://github.com/adamlizerbram/CS654-Final-Project/blob/bishal/autorunner/bishal_autorunner/status/track5_9bd061a8a0b1a05b31ca6c76e270518f3b90e88c_threshold_acceptance.png)
+shows candidate-action acceptance, not collision rates.
 
 The Laya loader warned that a checkpoint temperature outside its supported
 range was clamped for `choice:11+`; confidence from affected entries should

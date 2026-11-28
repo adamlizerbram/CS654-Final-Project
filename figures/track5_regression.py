@@ -21,32 +21,31 @@ def main():
                 ("shield_finetuned", "0.5"), ("shield_finetuned", "0.95")]
     if [(r["method"], r["threshold"]) for r in rows] != expected:
         raise ValueError("Unexpected regression conditions or order")
-    labels = ["DQN", "Shield\n0.05", "Shield\n0.50", "Shield\n0.95"]
+    labels = ["DQN\nbaseline", "DQN + fine-tuned\nshield (0.05)",
+              "DQN + fine-tuned\nshield (0.50)", "DQN + fine-tuned\nshield (0.95)"]
     colors = ["#4b6b87", "#d98949", "#418f72", "#8a6eb3"]
     metrics = [("collision_rate", "Crash rate (%)", 100),
                ("avg_speed", "Average speed (m/s)", 1),
                ("mean_reward", "Mean episode reward", 1),
                ("mean_override_rate", "Mean override rate (%)", 100)]
-    fig, axes = plt.subplots(2, 2, figsize=(10, 7.5))
+    fig, axes = plt.subplots(2, 2, figsize=(12, 8))
     try:
         for ax, (key, title, scale) in zip(axes.flat, metrics):
-            for i, row in enumerate(rows):
-                if row[key] == "":
-                    ax.text(i, 1, "N/A", ha="center", va="bottom", fontsize=9)
-                    continue
+            selected = list(enumerate(rows))[1:] if key == "mean_override_rate" else list(enumerate(rows))
+            for i, (original_index, row) in enumerate(selected):
                 value = float(row[key]) * scale
-                ax.bar(i, value, color=colors[i], width=0.65)
+                ax.bar(i, value, color=colors[original_index], width=0.65)
                 ax.annotate(f"{value:.1f}", (i, value), xytext=(0, 4),
                             textcoords="offset points", ha="center", fontsize=9)
-            ax.set_xticks(range(4), labels)
+            ax.set_xticks(range(len(selected)), [labels[j] for j, _ in selected], fontsize=8)
             ax.set_title(title)
             ax.grid(axis="y", alpha=0.25)
             ax.set_axisbelow(True)
             ax.set_ylim(0, max(1, ax.get_ylim()[1] * 1.15))
-        fig.suptitle("Real DQN–Laya integration regression\n5 episodes per condition · seeds 100000–100004", fontsize=13)
-        fig.text(0.5, 0.015, "Small integration check; not a statistical reproduction of the full benchmark", ha="center", fontsize=9)
+        fig.suptitle("End-to-End Integration Regression\n5 episodes per configuration · seeds 100000–100004", fontsize=13)
+        fig.text(0.5, 0.015, "Trained DQN checkpoint 0 and fine-tuned Laya shield", ha="center", fontsize=9)
         fig.tight_layout(rect=(0, 0.045, 1, 0.92))
-        fig.savefig(OUTPUT, dpi=160)
+        fig.savefig(OUTPUT, dpi=200)
     finally:
         plt.close(fig)
 

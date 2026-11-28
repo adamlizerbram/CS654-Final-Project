@@ -12,7 +12,9 @@ EPISODES = ROOT / "results/track5_matched_0423d1e_episodes.csv"
 CONDITIONS = [("dqn", ""), ("shield_zeroshot", "0.5"),
               ("shield_finetuned", "0.05"), ("shield_finetuned", "0.5"),
               ("shield_finetuned", "0.95")]
-LABELS = ["DQN", "Zero-shot\n0.50", "Fine-tuned\n0.05", "Fine-tuned\n0.50", "Fine-tuned\n0.95"]
+LABELS = ["DQN\nbaseline", "DQN + zero-shot\nshield (0.50)",
+          "DQN + fine-tuned\nshield (0.05)", "DQN + fine-tuned\nshield (0.50)",
+          "DQN + fine-tuned\nshield (0.95)"]
 COLORS = ["#4b6b87", "#c05a43", "#d98949", "#418f72", "#8a6eb3"]
 
 
@@ -32,15 +34,14 @@ def groups(rows):
             for condition in CONDITIONS]
 
 
-def bars(ax, values, ylabel, suffix=""):
-    for i, value in enumerate(values):
-        if value is None:
-            ax.text(i, 0.02, "N/A", ha="center", transform=ax.get_xaxis_transform())
-            continue
-        ax.bar(i, value, color=COLORS[i], width=0.7)
-        ax.annotate(f"{value:.1f}{suffix}", (i, value), xytext=(0, 4),
+def bars(ax, values, ylabel, shield_only=False):
+    labels = LABELS[1:] if shield_only else LABELS
+    colors = COLORS[1:] if shield_only else COLORS
+    for i, (value, color) in enumerate(zip(values, colors)):
+        ax.bar(i, value, color=color, width=0.7)
+        ax.annotate(f"{value:.1f}", (i, value), xytext=(0, 4),
                     textcoords="offset points", ha="center", fontsize=8)
-    ax.set_xticks(range(5), LABELS, fontsize=8)
+    ax.set_xticks(range(len(labels)), labels, fontsize=8)
     ax.set_ylabel(ylabel)
     ax.grid(axis="y", alpha=0.25)
     ax.set_axisbelow(True)
@@ -50,41 +51,28 @@ def bars(ax, values, ylabel, suffix=""):
 def main():
     rows = load_rows()
     grouped = groups(rows)
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+    fig, ax = plt.subplots(figsize=(10, 5.5))
     try:
-        bars(axes[0], [100 * mean(int(r["crashed"]) for r in g) for g in grouped], "Crash rate (%)")
-        axes[0].set_title("Overall · 30 episodes per condition")
-        for i, g in enumerate(grouped):
-            for checkpoint in range(3):
-                n = sum(int(r["crashed"]) for r in g if int(r["model_seed"]) == checkpoint)
-                axes[1].scatter(i + (checkpoint - 1) * 0.18, n, color=COLORS[i],
-                                marker=["o", "s", "^"][checkpoint], s=45,
-                                label=f"DQN seed {checkpoint}" if i == 0 else None)
-        axes[1].set_xticks(range(5), LABELS, fontsize=8)
-        axes[1].set_yticks(range(11))
-        axes[1].set_ylabel("Collisions out of 10 matched seeds")
-        axes[1].set_title("By DQN checkpoint · matched seeds")
-        axes[1].legend(fontsize=8)
-        axes[1].grid(axis="y", alpha=0.25)
-        fig.suptitle("Track 5 matched evaluation | 150 episodes | 3 DQN checkpoints | 10 evaluation seeds", fontsize=13)
-        fig.text(0.5, 0.01, "Evaluation seeds 100000–100009", ha="center", fontsize=9)
-        fig.tight_layout(rect=(0, 0.05, 1, 0.91))
-        fig.savefig(ROOT / "figures/track5_matched_collisions.png", dpi=160)
+        bars(ax, [100 * mean(int(r["crashed"]) for r in g) for g in grouped], "Collision rate (%)")
+        ax.set_title("DQN vs. Laya-Shielded DQN: Collision Rates", fontsize=13)
+        fig.text(0.5, 0.02, "30 episodes per configuration · 3 DQN checkpoints × 10 matched seeds (100000–100009)", ha="center", fontsize=9)
+        fig.tight_layout(rect=(0, 0.07, 1, 0.97))
+        fig.savefig(ROOT / "figures/track5_matched_collisions.png", dpi=200)
     finally:
         plt.close(fig)
 
-    fig, axes = plt.subplots(2, 2, figsize=(11, 8))
+    fig, axes = plt.subplots(2, 2, figsize=(13, 9))
     try:
         bars(axes[0, 0], [mean(float(r["avg_speed"]) for r in g) for g in grouped], "Average speed (m/s)")
         bars(axes[0, 1], [mean(float(r["reward"]) for r in g) for g in grouped], "Mean episode reward")
-        bars(axes[1, 0], [None if i == 0 else 100 * mean(float(r["override_rate"]) for r in g)
-                           for i, g in enumerate(grouped)], "Mean episode override rate (%)")
-        bars(axes[1, 1], [None if i == 0 else sum(int(r["fallbacks"]) for r in g)
-                           for i, g in enumerate(grouped)], "All-unsafe fallback events")
-        fig.suptitle("Track 5 safety and efficiency analysis | 30 episodes per condition", fontsize=13)
+        bars(axes[1, 0], [100 * mean(float(r["override_rate"]) for r in g)
+                           for g in grouped[1:]], "Mean episode override rate (%)", shield_only=True)
+        bars(axes[1, 1], [sum(int(r["fallbacks"]) for r in g)
+                           for g in grouped[1:]], "All-unsafe fallback events", shield_only=True)
+        fig.suptitle("Driving Performance and Shield Interventions", fontsize=13)
         fig.text(0.5, 0.01, "3 DQN checkpoints × 10 evaluation seeds (100000–100009)", ha="center", fontsize=9)
         fig.tight_layout(rect=(0, 0.05, 1, 0.94))
-        fig.savefig(ROOT / "figures/track5_matched_metrics.png", dpi=160)
+        fig.savefig(ROOT / "figures/track5_matched_metrics.png", dpi=200)
     finally:
         plt.close(fig)
 
