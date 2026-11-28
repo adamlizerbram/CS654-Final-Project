@@ -61,5 +61,45 @@ The measured records are `results/track5_regression_episodes.csv` and
 `results/summary_track5_regression.csv`. Rebuild the accompanying figure with
 `python -m figures.track5_regression`. This five-episode-per-condition check
 is not a statistical reproduction of the larger `results/summary.csv`
-benchmark. Future validation should cover additional checkpoints, seeds and
-traffic conditions and examine paired results and uncertainty.
+benchmark.
+
+## Matched real-model diagnostic
+
+On SDSU the same source revision ran 150 episodes using `highway-fast-v0`:
+three trained DQN checkpoints (`dqn_seed0.zip`, `dqn_seed1.zip`, and
+`dqn_seed2.zip`), each paired with the same ten environment seeds
+`100000–100009` in five conditions. These were DQN alone, the zero-shot Laya
+shield at 0.50, and the fine-tuned Laya shield at 0.05, 0.50, and 0.95.
+The job verified the checkpoint hashes and real-model interfaces, legal
+actions, threshold decisions, fallback and override tracking, episode records,
+and all 150 unique condition/checkpoint/seed keys. It exited successfully.
+
+| Condition | Collisions / episodes (rate) | Avg. speed (m/s) | Mean reward | Mean override rate | Fallback events |
+|---|---:|---:|---:|---:|---:|
+| DQN | 13 / 30 (43.3%) | 23.98 | 18.45 | — | — |
+| Zero-shot shield, 0.50 | 20 / 30 (66.7%) | 21.65 | 14.18 | 70.5% | 263 |
+| Fine-tuned shield, 0.05 | 2 / 30 (6.7%) | 22.67 | 21.93 | 58.9% | 8 |
+| Fine-tuned shield, 0.50 | 2 / 30 (6.7%) | 22.83 | 22.01 | 57.2% | 9 |
+| Fine-tuned shield, 0.95 | 2 / 30 (6.7%) | 22.86 | 22.09 | 56.7% | 3 |
+
+These rates pool 30 episodes per condition; override rate is the mean of
+episode-level rates. The zero-shot condition had more collisions and fallback
+events than the fine-tuned conditions in this sample. All three fine-tuned
+thresholds had two collisions, with small differences in the other metrics.
+Fallbacks are counts from temporary instrumentation, not shared schema fields.
+Neither an override nor a fallback establishes that a collision was prevented.
+
+The Laya loader warned that a checkpoint temperature outside its supported
+range was clamped for `choice:11+`; confidence from affected entries should
+be treated as uncalibrated. These small, matched samples are diagnostic results,
+not a statistical reproduction of Manish's separate 7,800-episode benchmark
+in `results/summary.csv`. In that benchmark the reported DQN versus fine-tuned
+shield crash rates were 31.0% versus 4.2%, with speeds of 23.53 versus
+22.67 m/s. Differences in sample size and conditions limit direct comparison.
+
+The measured episode records are `results/track5_matched_0423d1e_episodes.csv`;
+the published checkpoint summaries are
+`results/summary_track5_matched_0423d1e_by_checkpoint.csv`. Regenerate
+`figures/track5_matched_collisions.png` and `figures/track5_matched_metrics.png`
+with `python -m figures.track5_matched_diagnostic`. Additional held-out seeds,
+traffic settings and uncertainty analysis would be needed for broader claims.

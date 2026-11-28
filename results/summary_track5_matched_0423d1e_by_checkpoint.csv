@@ -1,0 +1,16 @@
+method,threshold,model_seed,n_episodes,collision_count,crash_rate_mean,avg_speed_mean,reward_mean,override_rate_mean,fallback_events
+dqn,,0,10,2,0.2,23.3496,21.1228,,
+shield_finetuned,0.05,0,10,0,0.0,22.7366,23.5902,0.53,0
+shield_finetuned,0.5,0,10,0,0.0,22.8034,23.6437,0.5233,1
+shield_finetuned,0.95,0,10,0,0.0,22.8034,23.6437,0.5233,1
+shield_zeroshot,0.5,0,10,7,0.7,21.6622,13.8864,0.6887,84
+dqn,,1,10,7,0.7,24.8375,15.058,,
+shield_finetuned,0.05,1,10,2,0.2,23.0089,19.0801,0.6117,8
+shield_finetuned,0.5,1,10,2,0.2,23.2753,19.2697,0.6017,8
+shield_finetuned,0.95,1,10,2,0.2,23.3445,19.495,0.5883,2
+shield_zeroshot,0.5,1,10,7,0.7,21.6204,14.1263,0.7348,89
+dqn,,2,10,4,0.4,23.7572,19.1762,,
+shield_finetuned,0.05,2,10,0,0.0,22.2747,23.1113,0.6267,0
+shield_finetuned,0.5,2,10,0,0.0,22.4224,23.1295,0.59,0
+shield_finetuned,0.95,2,10,0,0.0,22.4224,23.1295,0.59,0
+shield_zeroshot,0.5,2,10,6,0.6,21.6559,14.5346,0.691,90
