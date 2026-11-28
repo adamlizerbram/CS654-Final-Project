@@ -145,3 +145,22 @@ shield_finetuned checkpoint=2 threshold=0.95 seed=100005 crashed=0 steps=30 over
 shield_finetuned checkpoint=2 threshold=0.95 seed=100006 crashed=0 steps=30 overrides=19 fallbacks=0
 shield_finetuned checkpoint=2 threshold=0.95 seed=100007 crashed=0 steps=30 overrides=21 fallbacks=0
 shield_finetuned checkpoint=2 threshold=0.95 seed=100008 crashed=0 steps=30 overrides=18 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.95 seed=100009 crashed=0 steps=30 overrides=17 fallbacks=0
+SUMMARY {'method': 'dqn', 'threshold': '', 'n_episodes': 10, 'crash_rate_mean': 0.2, 'avg_speed_mean': 23.3496, 'reward_mean': 21.1228, 'override_rate_mean': '', 'model_seed': 0, 'collision_count': 2, 'fallback_events': ''}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.05', 'n_episodes': 10, 'crash_rate_mean': 0.0, 'avg_speed_mean': 22.7366, 'reward_mean': 23.5902, 'override_rate_mean': 0.53, 'model_seed': 0, 'collision_count': 0, 'fallback_events': 0}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.5', 'n_episodes': 10, 'crash_rate_mean': 0.0, 'avg_speed_mean': 22.8034, 'reward_mean': 23.6437, 'override_rate_mean': 0.5233, 'model_seed': 0, 'collision_count': 0, 'fallback_events': 1}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.95', 'n_episodes': 10, 'crash_rate_mean': 0.0, 'avg_speed_mean': 22.8034, 'reward_mean': 23.6437, 'override_rate_mean': 0.5233, 'model_seed': 0, 'collision_count': 0, 'fallback_events': 1}
+SUMMARY {'method': 'shield_zeroshot', 'threshold': '0.5', 'n_episodes': 10, 'crash_rate_mean': 0.7, 'avg_speed_mean': 21.6622, 'reward_mean': 13.8864, 'override_rate_mean': 0.6887, 'model_seed': 0, 'collision_count': 7, 'fallback_events': 84}
+SUMMARY {'method': 'dqn', 'threshold': '', 'n_episodes': 10, 'crash_rate_mean': 0.7, 'avg_speed_mean': 24.8375, 'reward_mean': 15.058, 'override_rate_mean': '', 'model_seed': 1, 'collision_count': 7, 'fallback_events': ''}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.05', 'n_episodes': 10, 'crash_rate_mean': 0.2, 'avg_speed_mean': 23.0089, 'reward_mean': 19.0801, 'override_rate_mean': 0.6117, 'model_seed': 1, 'collision_count': 2, 'fallback_events': 8}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.5', 'n_episodes': 10, 'crash_rate_mean': 0.2, 'avg_speed_mean': 23.2753, 'reward_mean': 19.2697, 'override_rate_mean': 0.6017, 'model_seed': 1, 'collision_count': 2, 'fallback_events': 8}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.95', 'n_episodes': 10, 'crash_rate_mean': 0.2, 'avg_speed_mean': 23.3445, 'reward_mean': 19.495, 'override_rate_mean': 0.5883, 'model_seed': 1, 'collision_count': 2, 'fallback_events': 2}
+SUMMARY {'method': 'shield_zeroshot', 'threshold': '0.5', 'n_episodes': 10, 'crash_rate_mean': 0.7, 'avg_speed_mean': 21.6204, 'reward_mean': 14.1263, 'override_rate_mean': 0.7348, 'model_seed': 1, 'collision_count': 7, 'fallback_events': 89}
+SUMMARY {'method': 'dqn', 'threshold': '', 'n_episodes': 10, 'crash_rate_mean': 0.4, 'avg_speed_mean': 23.7572, 'reward_mean': 19.1762, 'override_rate_mean': '', 'model_seed': 2, 'collision_count': 4, 'fallback_events': ''}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.05', 'n_episodes': 10, 'crash_rate_mean': 0.0, 'avg_speed_mean': 22.2747, 'reward_mean': 23.1113, 'override_rate_mean': 0.6267, 'model_seed': 2, 'collision_count': 0, 'fallback_events': 0}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.5', 'n_episodes': 10, 'crash_rate_mean': 0.0, 'avg_speed_mean': 22.4224, 'reward_mean': 23.1295, 'override_rate_mean': 0.59, 'model_seed': 2, 'collision_count': 0, 'fallback_events': 0}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.95', 'n_episodes': 10, 'crash_rate_mean': 0.0, 'avg_speed_mean': 22.4224, 'reward_mean': 23.1295, 'override_rate_mean': 0.59, 'model_seed': 2, 'collision_count': 0, 'fallback_events': 0}
+SUMMARY {'method': 'shield_zeroshot', 'threshold': '0.5', 'n_episodes': 10, 'crash_rate_mean': 0.6, 'avg_speed_mean': 21.6559, 'reward_mean': 14.5346, 'override_rate_mean': 0.691, 'model_seed': 2, 'collision_count': 6, 'fallback_events': 90}
+PASS: 150 unique matched episodes; actual models and shield decision checks
+Diagnostic artifact: /home/jovyan/CS654-Track5-Runner/bishal_autorunner/status/track5_matched_0423d1e_episodes.csv
+Diagnostic artifact: /home/jovyan/CS654-Track5-Runner/bishal_autorunner/status/track5_matched_0423d1e_summary_by_checkpoint.csv
