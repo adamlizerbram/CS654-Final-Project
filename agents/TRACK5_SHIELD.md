@@ -3,8 +3,11 @@
 `agents.laya_shield:LayaShieldAgent` implements `act(env, obs) -> int` and
 the evaluator's `threshold`, `overrides`, `last_override`, and `reset()` hooks.
 The benchmark constructor accepts `dqn_path`, `laya_model`, and `threshold`.
-The default adapters load an SB3 DQN and a Laya model; the team's trained
-DQN seed 0 and fine-tuned Laya were validated together on SDSU as described below.
+The default adapters load a Stable-Baselines3 DQN and a Laya model. The safety
+shield has been validated with the team's trained DQN checkpoints and both
+zero-shot and fine-tuned Laya models on the SDSU JupyterHub cluster. Validation
+included real-model inference, end-to-end episode execution, threshold
+filtering, override tracking, and fallback behavior.
 
 For tests or integration, inject `q_values(env, obs)`, returning one finite
 Q-value per discrete action ID, and `unsafe_score(env, obs, action)`, returning
@@ -29,7 +32,7 @@ python -m unittest discover -s tests -p 'test_laya_shield.py' -v
 
 ## Real-model integration regression
 
-On SDSU, source revision `0423d1eaaa186b9cac9b7880d63995f7c60e3885`
+On the SDSU JupyterHub cluster, source revision `0423d1eaaa186b9cac9b7880d63995f7c60e3885`
 ran Noah's SB3 DQN seed 0 checkpoint with Adam's fine-tuned Laya on the shared
 `highway-fast-v0` configuration. The job verified SHA-256 hashes
 `f6a188ae3383da7b4313384818c78568dc42d5e03d81c06ee55f85a46db703e4`
@@ -65,7 +68,7 @@ benchmark.
 
 ## Matched real-model diagnostic
 
-On SDSU the same source revision ran 150 episodes using `highway-fast-v0`:
+On the SDSU JupyterHub cluster, the same source revision ran 150 episodes using `highway-fast-v0`:
 three trained DQN checkpoints (`dqn_seed0.zip`, `dqn_seed1.zip`, and
 `dqn_seed2.zip`), each paired with the same ten environment seeds
 `100000–100009` in five conditions. These were DQN alone, the zero-shot Laya

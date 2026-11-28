@@ -66,8 +66,8 @@ def main():
         axes[1].set_title("By DQN checkpoint · matched seeds")
         axes[1].legend(fontsize=8)
         axes[1].grid(axis="y", alpha=0.25)
-        fig.suptitle("Track 5 matched diagnostic · 150 real-model episodes", fontsize=13)
-        fig.text(0.5, 0.01, "Seeds 100000–100009 · diagnostic, not the 7,800-episode benchmark", ha="center", fontsize=9)
+        fig.suptitle("Track 5 matched evaluation | 150 episodes | 3 DQN checkpoints | 10 evaluation seeds", fontsize=13)
+        fig.text(0.5, 0.01, "Evaluation seeds 100000–100009", ha="center", fontsize=9)
         fig.tight_layout(rect=(0, 0.05, 1, 0.91))
         fig.savefig(ROOT / "figures/track5_matched_collisions.png", dpi=160)
     finally:
@@ -81,8 +81,8 @@ def main():
                            for i, g in enumerate(grouped)], "Mean episode override rate (%)")
         bars(axes[1, 1], [None if i == 0 else sum(int(r["fallbacks"]) for r in g)
                            for i, g in enumerate(grouped)], "All-unsafe fallback events")
-        fig.suptitle("Track 5 matched diagnostic · safety and efficiency context", fontsize=13)
-        fig.text(0.5, 0.01, "30 episodes per condition · 3 checkpoints × 10 seeds · not the full benchmark", ha="center", fontsize=9)
+        fig.suptitle("Track 5 safety and efficiency analysis | 30 episodes per condition", fontsize=13)
+        fig.text(0.5, 0.01, "3 DQN checkpoints × 10 evaluation seeds (100000–100009)", ha="center", fontsize=9)
         fig.tight_layout(rect=(0, 0.05, 1, 0.94))
         fig.savefig(ROOT / "figures/track5_matched_metrics.png", dpi=160)
     finally:
