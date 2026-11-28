@@ -1,1 +1,10 @@
-[2026-11-28T19:52:07Z] Starting job...
+Read-only checkpoint search: names dqn_seed1.zip and dqn_seed2.zip, home depth <= 7
+PyTorch and zero-shot cache preflight (no inference, offline)
+torch version: 2.15.0+cu132
+CUDA available: True
+CUDA device 0: NVIDIA A100 80GB PCIe MIG 1g.10gb; free=10077536256; total=10200547328
+CUDA device 1: NVIDIA A100 80GB PCIe MIG 1g.10gb; free=10077536256; total=10200547328
+CUDA tensor allocation: PASS
+/home/jovyan/CS654-Final-Project/.conda/cs654/lib/python3.11/site-packages/laya/agent.py:2259: RuntimeWarning: laya: this checkpoint ships invalid temperatures or values outside [0.5, 5]; using choice:11+=0.10058280825614929 -> 0.5. Treat confidence from the affected entries as uncalibrated.
+  return Agent(model_id_or_path, device=device, token=token, subfolder=subfolder, fast=fast,
+Zero-shot Laya offline load: PASS
