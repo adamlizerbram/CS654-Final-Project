@@ -1,11 +1,1 @@
-Download source: adamlizerbram/cs654-final-project revision=59bb874f066003a7602f8c85e8b0e82b2af8027d
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-dqn_seed1.zip: installed and SHA-256 verified
-dqn_seed2.zip: installed and SHA-256 verified
-PASS: both checkpoints available and verified
-/home/jovyan/CS654-Track5-Runner/models/final/dqn_seed0.zip 1206752 bytes
-/home/jovyan/CS654-Track5-Runner/models/final/dqn_seed1.zip 1206748 bytes
-/home/jovyan/CS654-Track5-Runner/models/final/dqn_seed2.zip 1206748 bytes
-f6a188ae3383da7b4313384818c78568dc42d5e03d81c06ee55f85a46db703e4  /home/jovyan/CS654-Track5-Runner/models/final/dqn_seed0.zip
-637dfb29875d50bfcf9859683c1816bcd7ebe653ef80b9e6c68519286adcd693  /home/jovyan/CS654-Track5-Runner/models/final/dqn_seed1.zip
-1697b73070ee45093fc197f3663163b69d7279ee19598c3b6fca4ca3df3c741b  /home/jovyan/CS654-Track5-Runner/models/final/dqn_seed2.zip
+[2026-11-28T19:57:43Z] Starting job...
