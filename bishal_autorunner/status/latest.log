@@ -1,1 +1,17 @@
-[2026-11-28T19:20:46Z] Starting job...
+Runner revision: 95d2afbac0b5552a3f4b30a01c23439254e1a932
+From github.com:adamlizerbram/CS654-Final-Project
+ * branch            main       -> FETCH_HEAD
+/home/jovyan/CS654-Track5-Runner/models/final/dqn_seed0.zip: OK
+/home/jovyan/CS654-Track5-Runner/models/final/laya-highway/model.safetensors: OK
+Source revision: 0423d1eaaa186b9cac9b7880d63995f7c60e3885
+Loaded DQN seed 0 and fine-tuned Laya
+Initial DQN Q-values=[4.107224941253662, 4.329339981079102, 4.756373882293701, 4.4090447425842285, 4.406309127807617]; preferred=2
+threshold=0.05 seed=100000 steps=30 crashes=0 overrides=16 fallbacks=0
+threshold=0.05 seed=100001 steps=30 crashes=0 overrides=9 fallbacks=0
+threshold=0.05 seed=100002 steps=30 crashes=0 overrides=21 fallbacks=0
+threshold=0.05 seed=100003 steps=30 crashes=0 overrides=15 fallbacks=0
+threshold=0.05 seed=100004 steps=30 crashes=0 overrides=16 fallbacks=0
+threshold=0.5 seed=100000 steps=30 crashes=0 overrides=16 fallbacks=0
+threshold=0.5 seed=100001 steps=30 crashes=0 overrides=8 fallbacks=1
+threshold=0.5 seed=100002 steps=30 crashes=0 overrides=21 fallbacks=0
+threshold=0.5 seed=100003 steps=30 crashes=0 overrides=15 fallbacks=0
