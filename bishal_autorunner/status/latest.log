@@ -1,1 +1,22 @@
-[2026-11-28T19:57:43Z] Starting job...
+Runner revision: 815cacfc21dc7e4c9608aad2692a388b0781a9cb
+From github.com:adamlizerbram/CS654-Final-Project
+ * branch            main       -> FETCH_HEAD
+Source revision: 0423d1eaaa186b9cac9b7880d63995f7c60e3885
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/drbd2282    75G   12G   64G  15% /home/jovyan
+NVIDIA A100 80GB PCIe, [Insufficient Permissions], [Insufficient Permissions]
+NVIDIA A100 80GB PCIe, [Insufficient Permissions], [Insufficient Permissions]
+CUDA device: NVIDIA A100 80GB PCIe MIG 1g.10gb
+/home/jovyan/CS654-Track5-Runner/models/final/dqn_seed0.zip: OK
+/home/jovyan/CS654-Track5-Runner/models/final/dqn_seed1.zip: OK
+/home/jovyan/CS654-Track5-Runner/models/final/dqn_seed2.zip: OK
+/home/jovyan/CS654-Track5-Runner/models/final/laya-highway/model.safetensors: OK
+DQN checkpoint seed 0 loaded; spaces match
+/home/jovyan/CS654-Final-Project/.conda/cs654/lib/python3.11/site-packages/laya/agent.py:2259: RuntimeWarning: laya: this checkpoint ships invalid temperatures or values outside [0.5, 5]; using choice:11+=0.10058280825614929 -> 0.5. Treat confidence from the affected entries as uncalibrated.
+  return Agent(model_id_or_path, device=device, token=token, subfolder=subfolder, fast=fast,
+Loaded shield_zeroshot checkpoint=0 source=convaiinnovations/laya
+shield_zeroshot checkpoint=0 threshold=0.5 seed=100000 crashed=1 steps=12 overrides=9 fallbacks=4
+shield_zeroshot checkpoint=0 threshold=0.5 seed=100001 crashed=0 steps=30 overrides=18 fallbacks=10
+shield_zeroshot checkpoint=0 threshold=0.5 seed=100002 crashed=1 steps=19 overrides=15 fallbacks=4
+shield_zeroshot checkpoint=0 threshold=0.5 seed=100003 crashed=1 steps=10 overrides=7 fallbacks=7
+shield_zeroshot checkpoint=0 threshold=0.5 seed=100004 crashed=1 steps=24 overrides=19 fallbacks=16
