@@ -114,3 +114,19 @@ shield_zeroshot checkpoint=2 threshold=0.5 seed=100005 crashed=0 steps=30 overri
 shield_zeroshot checkpoint=2 threshold=0.5 seed=100006 crashed=1 steps=14 overrides=12 fallbacks=7
 shield_zeroshot checkpoint=2 threshold=0.5 seed=100007 crashed=1 steps=8 overrides=8 fallbacks=4
 shield_zeroshot checkpoint=2 threshold=0.5 seed=100008 crashed=0 steps=30 overrides=18 fallbacks=15
+shield_zeroshot checkpoint=2 threshold=0.5 seed=100009 crashed=1 steps=11 overrides=7 fallbacks=5
+Loaded shield_finetuned checkpoint=2 source=/home/jovyan/CS654-Track5-Runner/models/final/laya-highway
+shield_finetuned checkpoint=2 threshold=0.05 seed=100000 crashed=0 steps=30 overrides=19 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.05 seed=100001 crashed=0 steps=30 overrides=18 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.05 seed=100002 crashed=0 steps=30 overrides=20 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.05 seed=100003 crashed=0 steps=30 overrides=17 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.05 seed=100004 crashed=0 steps=30 overrides=23 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.05 seed=100005 crashed=0 steps=30 overrides=12 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.05 seed=100006 crashed=0 steps=30 overrides=19 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.05 seed=100007 crashed=0 steps=30 overrides=23 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.05 seed=100008 crashed=0 steps=30 overrides=18 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.05 seed=100009 crashed=0 steps=30 overrides=19 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.5 seed=100000 crashed=0 steps=30 overrides=19 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.5 seed=100001 crashed=0 steps=30 overrides=11 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.5 seed=100002 crashed=0 steps=30 overrides=20 fallbacks=0
+shield_finetuned checkpoint=2 threshold=0.5 seed=100003 crashed=0 steps=30 overrides=17 fallbacks=0
