@@ -1,0 +1,5 @@
+method,threshold,episode_count,collision_count,collision_rate,avg_speed,mean_reward,mean_override_rate,fallback_events
+dqn,,5,1,0.2,24.06,20.4472,,
+shield_finetuned,0.05,5,0,0.0,23.2868,23.6332,0.5133,0
+shield_finetuned,0.5,5,0,0.0,23.3533,23.6864,0.5067,1
+shield_finetuned,0.95,5,0,0.0,23.3533,23.6864,0.5067,1

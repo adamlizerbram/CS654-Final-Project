@@ -15,3 +15,16 @@ threshold=0.5 seed=100000 steps=30 crashes=0 overrides=16 fallbacks=0
 threshold=0.5 seed=100001 steps=30 crashes=0 overrides=8 fallbacks=1
 threshold=0.5 seed=100002 steps=30 crashes=0 overrides=21 fallbacks=0
 threshold=0.5 seed=100003 steps=30 crashes=0 overrides=15 fallbacks=0
+threshold=0.5 seed=100004 steps=30 crashes=0 overrides=16 fallbacks=0
+threshold=0.95 seed=100000 steps=30 crashes=0 overrides=16 fallbacks=0
+threshold=0.95 seed=100001 steps=30 crashes=0 overrides=8 fallbacks=1
+threshold=0.95 seed=100002 steps=30 crashes=0 overrides=21 fallbacks=0
+threshold=0.95 seed=100003 steps=30 crashes=0 overrides=15 fallbacks=0
+threshold=0.95 seed=100004 steps=30 crashes=0 overrides=16 fallbacks=0
+SUMMARY {'method': 'dqn', 'threshold': '', 'episode_count': 5, 'collision_count': 1, 'collision_rate': 0.2, 'avg_speed': 24.06, 'mean_reward': 20.4472, 'mean_override_rate': '', 'fallback_events': ''}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.05', 'episode_count': 5, 'collision_count': 0, 'collision_rate': 0.0, 'avg_speed': 23.2868, 'mean_reward': 23.6332, 'mean_override_rate': 0.5133, 'fallback_events': 0}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.5', 'episode_count': 5, 'collision_count': 0, 'collision_rate': 0.0, 'avg_speed': 23.3533, 'mean_reward': 23.6864, 'mean_override_rate': 0.5067, 'fallback_events': 1}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.95', 'episode_count': 5, 'collision_count': 0, 'collision_rate': 0.0, 'avg_speed': 23.3533, 'mean_reward': 23.6864, 'mean_override_rate': 0.5067, 'fallback_events': 1}
+RESULT PASS: 20 unique episodes, schemas and traced shield decisions verified
+Regression artifact: /home/jovyan/CS654-Track5-Runner/bishal_autorunner/status/track5_regression_0423d1e_episodes.csv
+Regression artifact: /home/jovyan/CS654-Track5-Runner/bishal_autorunner/status/track5_regression_0423d1e_summary.csv
