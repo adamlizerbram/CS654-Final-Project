@@ -100,3 +100,17 @@ shield_finetuned checkpoint=1 threshold=0.95 seed=100005 crashed=0 steps=30 over
 shield_finetuned checkpoint=1 threshold=0.95 seed=100006 crashed=0 steps=30 overrides=25 fallbacks=0
 shield_finetuned checkpoint=1 threshold=0.95 seed=100007 crashed=0 steps=30 overrides=20 fallbacks=0
 shield_finetuned checkpoint=1 threshold=0.95 seed=100008 crashed=0 steps=30 overrides=23 fallbacks=0
+shield_finetuned checkpoint=1 threshold=0.95 seed=100009 crashed=0 steps=30 overrides=21 fallbacks=0
+DQN checkpoint seed 2 loaded; spaces match
+/home/jovyan/CS654-Final-Project/.conda/cs654/lib/python3.11/site-packages/laya/agent.py:2259: RuntimeWarning: laya: this checkpoint ships invalid temperatures or values outside [0.5, 5]; using choice:11+=0.10058280825614929 -> 0.5. Treat confidence from the affected entries as uncalibrated.
+  return Agent(model_id_or_path, device=device, token=token, subfolder=subfolder, fast=fast,
+Loaded shield_zeroshot checkpoint=2 source=convaiinnovations/laya
+shield_zeroshot checkpoint=2 threshold=0.5 seed=100000 crashed=1 steps=9 overrides=6 fallbacks=4
+shield_zeroshot checkpoint=2 threshold=0.5 seed=100001 crashed=0 steps=30 overrides=14 fallbacks=9
+shield_zeroshot checkpoint=2 threshold=0.5 seed=100002 crashed=0 steps=30 overrides=21 fallbacks=9
+shield_zeroshot checkpoint=2 threshold=0.5 seed=100003 crashed=1 steps=10 overrides=7 fallbacks=7
+shield_zeroshot checkpoint=2 threshold=0.5 seed=100004 crashed=1 steps=24 overrides=18 fallbacks=16
+shield_zeroshot checkpoint=2 threshold=0.5 seed=100005 crashed=0 steps=30 overrides=16 fallbacks=14
+shield_zeroshot checkpoint=2 threshold=0.5 seed=100006 crashed=1 steps=14 overrides=12 fallbacks=7
+shield_zeroshot checkpoint=2 threshold=0.5 seed=100007 crashed=1 steps=8 overrides=8 fallbacks=4
+shield_zeroshot checkpoint=2 threshold=0.5 seed=100008 crashed=0 steps=30 overrides=18 fallbacks=15
