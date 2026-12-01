@@ -1,8 +1,1 @@
-Checking possible 3M checkpoint files (read-only)
-Expected path not present: /home/jovyan/CS654-Track5-Runner/models/final/dqn_3m/dqn_seed0.zip
-95ea832b40e5719984ca7400ce93e36f26c659dca366d482d4151158542a2607  /home/jovyan/CS654-Track5-Runner/models/final/laya-highway/model.safetensors
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/drbd2282    75G   12G   64G  15% /home/jovyan
-overlay         1.8T  1.5T  326G  82% /
-CUDA available: True
-device: NVIDIA A100 80GB PCIe MIG 1g.10gb
+[2026-12-01T06:07:30Z] Starting job...
