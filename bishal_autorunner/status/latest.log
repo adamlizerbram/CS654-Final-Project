@@ -1,1 +1,26 @@
-[2026-12-01T06:36:26Z] Starting job...
+/home/jovyan/CS654-Track5-Runner/models/final/dqn_3m/dqn_seed0.zip: OK
+/home/jovyan/CS654-Track5-Runner/models/final/laya-highway/model.safetensors: OK
+Runner revision: 990b3dca1a6dd0700b77722c0c6bc8b93a85705a
+From github.com:adamlizerbram/CS654-Final-Project
+ * branch            main       -> FETCH_HEAD
+Source revision: 0439697aa1f2d2069051db49cbee8c36368f7c18
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/drbd2282    75G   12G   64G  15% /home/jovyan
+overlay         1.8T  1.5T  326G  82% /
+VERSION torch 2.15.0
+VERSION stable-baselines3 2.9.2
+VERSION gymnasium 1.4.0
+VERSION highway-env 1.12.1
+VERSION laya 0.4.30
+VERSION huggingface-hub 2.4.0
+CUDA NVIDIA A100 80GB PCIe MIG 1g.10gb free_bytes 10077536256 total_bytes 10200547328
+Zero-shot repo: convaiinnovations/laya; snapshot revision: e333cb7c823cd1787276228260f56d02fbf5180b
+ZERO-SHOT SHA256 encoder/config.json bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979
+ZERO-SHOT SHA256 model.safetensors 891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c
+ZERO-SHOT SHA256 rl_agent_config.json ae287b56bbcf5f8c4f4541ae9dfd00c914c4c48b940b8398c3058af37ba92bbd
+ZERO-SHOT SHA256 tokenizer/tokenizer.json 6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30
+ZERO-SHOT SHA256 tokenizer/tokenizer_config.json 50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12
+/home/jovyan/CS654-Final-Project/.conda/cs654/lib/python3.11/site-packages/laya/agent.py:2259: RuntimeWarning: laya: this checkpoint ships invalid temperatures or values outside [0.5, 5]; using choice:11+=0.10058280825614929 -> 0.5. Treat confidence from the affected entries as uncalibrated.
+  return Agent(model_id_or_path, device=device, token=token, subfolder=subfolder, fast=fast,
+ZERO-SHOT PRECHECK PASS seed=100000 action=1 unsafe_score=0.8976 predictions=1
+DQN loaded; observation and action spaces match
