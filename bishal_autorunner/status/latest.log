@@ -1,2 +1,1 @@
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Checkpoint verified: /home/jovyan/CS654-Track5-Runner/models/final/dqn_3m/dqn_seed0.zip 1206792
+[2026-12-01T06:09:57Z] Starting job...

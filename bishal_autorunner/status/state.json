@@ -1,9 +1,9 @@
 {
-  "status": "done",
-  "job_hash": "37a213b28b231047612bb6194c81f8b0f5932ba3fc07d8f10ac6de59a22ea8fe",
-  "started_at": "2026-12-01T06:07:30Z",
-  "updated_at": "2026-12-01T06:07:42Z",
-  "exit_code": 0,
+  "status": "running",
+  "job_hash": "9c6a15cd20ac0474f978be411b2dee8452c821d9b2cafe53d602d822f6b1d382",
+  "started_at": "2026-12-01T06:09:57Z",
+  "updated_at": "2026-12-01T06:09:57Z",
+  "exit_code": null,
   "gpu": "NVIDIA A100 80GB PCIe",
   "host": "jupyter-brauniyar8173-sdsu-edu---91893d00",
   "command_preview": "set -euo pipefail"
