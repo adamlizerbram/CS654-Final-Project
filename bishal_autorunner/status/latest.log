@@ -1,1 +1,6 @@
-[2026-12-01T06:09:57Z] Starting job...
+/home/jovyan/CS654-Track5-Runner/models/final/dqn_3m/dqn_seed0.zip: OK
+/home/jovyan/CS654-Track5-Runner/models/final/laya-highway/model.safetensors: OK
+From github.com:adamlizerbram/CS654-Final-Project
+ * branch            main       -> FETCH_HEAD
+   0423d1e..0439697  main       -> origin/main
+Source revision: 0439697aa1f2d2069051db49cbee8c36368f7c18
