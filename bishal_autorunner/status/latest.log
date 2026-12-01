@@ -4,3 +4,5 @@ Expected path not present: /home/jovyan/CS654-Track5-Runner/models/final/dqn_3m/
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/drbd2282    75G   12G   64G  15% /home/jovyan
 overlay         1.8T  1.5T  326G  82% /
+CUDA available: True
+device: NVIDIA A100 80GB PCIe MIG 1g.10gb
