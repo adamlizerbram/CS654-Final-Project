@@ -67,3 +67,15 @@ shield_finetuned threshold=0.95: 50/100 episodes
 shield_finetuned threshold=0.95: 60/100 episodes
 shield_finetuned threshold=0.95: 70/100 episodes
 shield_finetuned threshold=0.95: 80/100 episodes
+shield_finetuned threshold=0.95: 90/100 episodes
+shield_finetuned threshold=0.95: 100/100 episodes
+PASS: 500 unique episodes, 400 traces, five validated summaries
+Total inference calls: 20899
+SUMMARY {'method': 'dqn_3m', 'threshold': '', 'n_seeds': 1, 'n_episodes': 100, 'ci_basis': 'episodes', 'crash_rate_mean': 0.14, 'crash_rate_ci95': 0.0684, 'avg_speed_mean': 28.8869, 'avg_speed_ci95': 0.3077, 'distance_mean': 804.2319, 'distance_ci95': 38.0452, 'reward_mean': 26.4582, 'reward_ci95': 1.2938, 'steps_mean': 27.78, 'steps_ci95': 1.2631, 'override_rate_mean': '', 'override_rate_ci95': '', 'total_overrides': ''}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.05', 'n_seeds': 1, 'n_episodes': 100, 'ci_basis': 'episodes', 'crash_rate_mean': 0.09, 'crash_rate_ci95': 0.0564, 'avg_speed_mean': 24.6731, 'avg_speed_ci95': 0.4265, 'distance_mean': 706.2065, 'distance_ci95': 27.6125, 'reward_mean': 23.7333, 'reward_ci95': 0.9314, 'steps_mean': 28.61, 'steps_ci95': 1.0171, 'override_rate_mean': 0.6659, 'override_rate_ci95': 0.028, 'total_overrides': 1913}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.5', 'n_seeds': 1, 'n_episodes': 100, 'ci_basis': 'episodes', 'crash_rate_mean': 0.09, 'crash_rate_ci95': 0.0564, 'avg_speed_mean': 24.8022, 'avg_speed_ci95': 0.4535, 'distance_mean': 711.782, 'distance_ci95': 25.8385, 'reward_mean': 23.9233, 'reward_ci95': 0.8696, 'steps_mean': 28.71, 'steps_ci95': 0.9358, 'override_rate_mean': 0.6437, 'override_rate_ci95': 0.0294, 'total_overrides': 1858}
+SUMMARY {'method': 'shield_finetuned', 'threshold': '0.95', 'n_seeds': 1, 'n_episodes': 100, 'ci_basis': 'episodes', 'crash_rate_mean': 0.09, 'crash_rate_ci95': 0.0564, 'avg_speed_mean': 24.8674, 'avg_speed_ci95': 0.4512, 'distance_mean': 711.2518, 'distance_ci95': 27.5745, 'reward_mean': 23.898, 'reward_ci95': 0.9267, 'steps_mean': 28.62, 'steps_ci95': 1.0013, 'override_rate_mean': 0.6417, 'override_rate_ci95': 0.0296, 'total_overrides': 1848}
+SUMMARY {'method': 'shield_zeroshot', 'threshold': '0.5', 'n_seeds': 1, 'n_episodes': 100, 'ci_basis': 'episodes', 'crash_rate_mean': 0.64, 'crash_rate_ci95': 0.0946, 'avg_speed_mean': 21.7417, 'avg_speed_ci95': 0.1317, 'distance_mean': 477.6875, 'distance_ci95': 37.7662, 'reward_mean': 16.2161, 'reward_ci95': 1.3803, 'steps_mean': 21.68, 'steps_ci95': 1.6982, 'override_rate_mean': 0.6583, 'override_rate_ci95': 0.0195, 'total_overrides': 1380}
+Published: /home/jovyan/CS654-Track5-Runner/bishal_autorunner/status/track5_3m_0439697_final_v1_episodes.csv
+Published: /home/jovyan/CS654-Track5-Runner/bishal_autorunner/status/track5_3m_0439697_final_v1_shield_events.csv
+Published: /home/jovyan/CS654-Track5-Runner/bishal_autorunner/status/track5_3m_0439697_final_v1_summary.csv
