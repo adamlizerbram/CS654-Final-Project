@@ -29,3 +29,4 @@ Completed baseline: 100 episodes
   return Agent(model_id_or_path, device=device, token=token, subfolder=subfolder, fast=fast,
 Loaded shield_zeroshot; DQN Q-values match
 shield_zeroshot threshold=0.5: 10/100 episodes
+shield_zeroshot threshold=0.5: 20/100 episodes
