@@ -1,0 +1,6 @@
+method,threshold,n_seeds,n_episodes,ci_basis,crash_rate_mean,crash_rate_ci95,avg_speed_mean,avg_speed_ci95,distance_mean,distance_ci95,reward_mean,reward_ci95,steps_mean,steps_ci95,override_rate_mean,override_rate_ci95,total_overrides
+dqn_3m,,1,100,episodes,0.14,0.0684,28.8869,0.3077,804.2319,38.0452,26.4582,1.2938,27.78,1.2631,,,
+shield_finetuned,0.05,1,100,episodes,0.09,0.0564,24.6731,0.4265,706.2065,27.6125,23.7333,0.9314,28.61,1.0171,0.6659,0.028,1913
+shield_finetuned,0.5,1,100,episodes,0.09,0.0564,24.8022,0.4535,711.782,25.8385,23.9233,0.8696,28.71,0.9358,0.6437,0.0294,1858
+shield_finetuned,0.95,1,100,episodes,0.09,0.0564,24.8674,0.4512,711.2518,27.5745,23.898,0.9267,28.62,1.0013,0.6417,0.0296,1848
+shield_zeroshot,0.5,1,100,episodes,0.64,0.0946,21.7417,0.1317,477.6875,37.7662,16.2161,1.3803,21.68,1.6982,0.6583,0.0195,1380
