@@ -50,3 +50,5 @@ shield_finetuned threshold=0.05: 80/100 episodes
 shield_finetuned threshold=0.05: 90/100 episodes
 shield_finetuned threshold=0.05: 100/100 episodes
 shield_finetuned threshold=0.5: 10/100 episodes
+shield_finetuned threshold=0.5: 20/100 episodes
+shield_finetuned threshold=0.5: 30/100 episodes
