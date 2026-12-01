@@ -42,3 +42,5 @@ Loaded shield_finetuned; DQN Q-values match
 shield_finetuned threshold=0.05: 10/100 episodes
 shield_finetuned threshold=0.05: 20/100 episodes
 shield_finetuned threshold=0.05: 30/100 episodes
+shield_finetuned threshold=0.05: 40/100 episodes
+shield_finetuned threshold=0.05: 50/100 episodes
