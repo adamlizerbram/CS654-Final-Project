@@ -31,3 +31,4 @@ Loaded shield_zeroshot; DQN Q-values match
 shield_zeroshot threshold=0.5: 10/100 episodes
 shield_zeroshot threshold=0.5: 20/100 episodes
 shield_zeroshot threshold=0.5: 30/100 episodes
+shield_zeroshot threshold=0.5: 40/100 episodes
