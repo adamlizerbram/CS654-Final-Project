@@ -4,3 +4,8 @@ From github.com:adamlizerbram/CS654-Final-Project
  * branch            main       -> FETCH_HEAD
    0423d1e..0439697  main       -> origin/main
 Source revision: 0439697aa1f2d2069051db49cbee8c36368f7c18
+step=1 q=[4.596180438995361, 4.518385887145996, 4.768930912017822, 4.635311603546143, 4.23741340637207] scores=[(2, 0.0312)] threshold=0.5 preferred=2 selected=2 override=False fallback=False
+step=2 q=[4.534018516540527, 4.6501569747924805, 4.811502933502197, 4.90972375869751, 4.544847011566162] scores=[(3, 0.0249)] threshold=0.5 preferred=3 selected=3 override=False fallback=False
+step=3 q=[-0.04668015241622925, 4.882823944091797, 5.014404296875, 4.936758995056152, 4.615318298339844] scores=[(2, 0.026)] threshold=0.5 preferred=2 selected=2 override=False fallback=False
+EPISODE {'method': 'dqn_3m_laya_finetuned', 'model_seed': 0, 'env_seed': 100000, 'crashed': 0, 'steps': 30, 'avg_speed': 24.8586, 'distance': 746.2179, 'reward': 24.8171, 'threshold': 0.5, 'overrides': 13} fallback_events 0
+Published /home/jovyan/CS654-Track5-Runner/bishal_autorunner/status/track5_3m_0439697_smoke_episode.csv

@@ -1,0 +1,2 @@
+method,model_seed,env_seed,crashed,steps,avg_speed,distance,reward,threshold,overrides
+dqn_3m_laya_finetuned,0,100000,0,30,24.8586,746.2179,24.8171,0.5,13
