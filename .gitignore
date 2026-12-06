@@ -19,7 +19,11 @@ checkpoints/
 *.pth
 runs/
 wandb/
-models/
+models/*
+!models/dqn_3m/
+models/dqn_3m/checkpoints_seed*/
+models/dqn_3m/episodes.csv
+models/dqn_3m/training_metrics.csv
 data/
 videos/
 logs/
