@@ -14,6 +14,7 @@ MODULES = [
     "figures.track5_regression",
     "figures.track5_matched_diagnostic",
     "figures.track5_3m_final",
+    "figures.dqn_training",
 ]
 
 
