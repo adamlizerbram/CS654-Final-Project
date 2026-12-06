@@ -46,8 +46,8 @@ def plot_run(run_dir):
         if progress.exists():
             metrics.extend(row for row in read_csv(progress) if row.get("time/total_timesteps"))
 
-    output = run_dir / "graphs"
-    output.mkdir(exist_ok=True)
+    output = Path("figures")
+    output.mkdir(parents=True, exist_ok=True)
     write_csv(run_dir / "episodes.csv", episodes,
               ["total_timesteps", "episode_reward", "episode_length", "segment_seconds"])
     fields = sorted({field for row in metrics for field in row})
@@ -83,10 +83,10 @@ def plot_run(run_dir):
         axis.grid(alpha=0.2)
     fig.suptitle("DQN training diagnostics (exploratory training policy)")
     fig.tight_layout()
-    fig.savefig(output / "training_curves.png", dpi=180)
-    fig.savefig(output / "training_curves.pdf")
+    fig.savefig(output / f"{run_dir.name}_training_curves.png", dpi=180)
+    fig.savefig(output / f"{run_dir.name}_training_curves.pdf")
     plt.close(fig)
-    print(f"Saved combined CSVs and graphs under {run_dir}", flush=True)
+    print(f"Saved combined CSVs under {run_dir} and graphs under {output}", flush=True)
 
 
 if __name__ == "__main__":
