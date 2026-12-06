@@ -67,7 +67,7 @@ def bars(ax, values, labels, colors, ylabel):
     ax.set_ylim(0, max(1, ax.get_ylim()[1] * 1.2))
 
 
-def main():
+def plot() -> list[Path]:
     groups, events = load_data()
     fig, axes = plt.subplots(1, 3, figsize=(19, 5.5))
     try:
@@ -113,7 +113,8 @@ def main():
         fig.savefig(ROOT / 'figures/track5_3m_interventions.png', dpi=200)
     finally:
         plt.close(fig)
+    return [ROOT / f'figures/track5_3m_{n}.png' for n in ('driving_outcomes', 'paired_collisions', 'interventions')]
 
 
 if __name__ == '__main__':
-    main()
+    plot()

@@ -27,7 +27,7 @@ def _f(row: dict[str, Any], key: str) -> float:
 
 def _comparison_rows(rows: list[dict[str, Any]]) -> list[tuple[str, dict[str, Any], str]]:
     by_key = {(r["method"], r["threshold"]): r for r in rows}
-    # plan.md, Track 3 results (Nov 29), reports 57 crashes in 100 eval episodes.
+    # docs/plan.md, Track 3 results (Nov 29), reports 57 crashes in 100 eval episodes.
     # The tuned prompt's distance and speed are not reported there.
     by_key[("laya_per_action", "")] = {"crash_rate_mean": "0.57"}
     specs = [

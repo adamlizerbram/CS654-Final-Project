@@ -1,16 +1,20 @@
-"""Regenerate every report figure from committed results/summary*.csv tables (no GPU needed).
+"""Regenerate every report figure from the committed results/*.csv tables (no models or GPU needed).
 
   python -m figures.make_figures
 
-Each track owns one module in figures/ exposing plot() -> Path; add it to MODULES.
+Each figure module exposes plot(), returning the path(s) it wrote; add new ones to MODULES.
 """
 from __future__ import annotations
 
 import importlib
 
 MODULES = [
-    "figures.calibration",      # Track 4
-    "figures.benchmark_plots",  # Track 1
+    "figures.calibration",
+    "figures.benchmark_plots",
+    "figures.track5_regression",
+    "figures.track5_matched_diagnostic",
+    "figures.track5_3m_final",
+    "figures.dqn_training",
 ]
 
 

@@ -5,6 +5,7 @@ dependencies:
   - python=3.11
   - pip
   - ipykernel  # lets JupyterLab list this env as a kernel
+  - pytest
   - pip:
       - highway-env==1.12.1
       - gymnasium==1.4.0

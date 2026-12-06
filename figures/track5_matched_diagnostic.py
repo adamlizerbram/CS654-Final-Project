@@ -1,4 +1,4 @@
-"""Plot the measured SDSU matched diagnostic. Run: python -m figures.track5_matched_diagnostic."""
+"""Plot the measured matched diagnostic. Run: python -m figures.track5_matched_diagnostic."""
 import csv
 from pathlib import Path
 from statistics import mean
@@ -48,7 +48,7 @@ def bars(ax, values, ylabel, shield_only=False):
     ax.set_ylim(0, max(1, ax.get_ylim()[1] * 1.2))
 
 
-def main():
+def plot() -> list[Path]:
     rows = load_rows()
     grouped = groups(rows)
     fig, ax = plt.subplots(figsize=(10, 5.5))
@@ -75,7 +75,8 @@ def main():
         fig.savefig(ROOT / "figures/track5_matched_metrics.png", dpi=200)
     finally:
         plt.close(fig)
+    return [ROOT / "figures/track5_matched_collisions.png", ROOT / "figures/track5_matched_metrics.png"]
 
 
 if __name__ == "__main__":
-    main()
+    plot()

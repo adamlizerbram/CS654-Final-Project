@@ -1,7 +1,7 @@
 """Sample real Laya unsafe scores and plot action acceptance by threshold.
 
 These are model scores, not collision rates or driving-performance results.
-Run on SDSU: python -m figures.track5_threshold_analysis --finetuned PATH --out-dir results/track5/threshold_analysis
+Loads both Laya models: python -m figures.track5_threshold_analysis --finetuned PATH --out-dir results/track5/threshold_analysis
 """
 from __future__ import annotations
 

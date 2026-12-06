@@ -13,7 +13,7 @@ Optional hooks supported for richer agents (e.g. Track 5 safety shield):
 
 Usage (from the repo root):
   python -m eval.evaluate --agent random --episodes 10 --out results/random.csv
-  python -m eval.evaluate --agent-spec agents.mock_agent:MockAgent --episodes 20
+  python -m eval.evaluate --agent-spec agents.dqn_agent:DQNAgent --agent-kwargs '{"model_path": "models/final/dqn_3m/dqn_seed0.zip"}' --method dqn --model-seed 0
 """
 from __future__ import annotations
 

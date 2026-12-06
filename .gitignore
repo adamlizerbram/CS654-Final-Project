@@ -5,7 +5,7 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Conda (prefix envs created inside the repo); commit environment.yml instead
+# Conda env, if created inside the repo with -p
 .conda/
 
 # Secrets
@@ -19,14 +19,14 @@ checkpoints/
 *.pth
 runs/
 wandb/
-models/
+models/*
+!models/dqn_3m/
+models/dqn_3m/checkpoints_seed*/
+models/dqn_3m/episodes.csv
+models/dqn_3m/training_metrics.csv
 data/
-results/*
 videos/
 logs/
-
-# Summary tables are committed so graders can rebuild figures; weights live on Hugging Face
-!results/summary*.csv
 
 # OS
 .DS_Store

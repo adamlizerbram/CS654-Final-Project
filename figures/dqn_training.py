@@ -11,6 +11,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+ROOT = Path(__file__).resolve().parent.parent
+
 
 def read_csv(path, monitor=False):
     with path.open(newline="") as stream:
@@ -29,10 +31,11 @@ def write_csv(path, rows, fields):
 def plot_run(run_dir):
     run_dir = Path(run_dir)
     episodes, metrics = [], []
-    segments = sorted((run_dir / "logs").glob("segment-*"),
-                      key=lambda p: p.stat().st_mtime)
-    for segment in segments:
-        settings = json.loads((segment / "settings.json").read_text())
+    # File mtimes reset on checkout, so order segments by their recorded start time.
+    segments = sorted(((json.loads((p / "settings.json").read_text()), p)
+                       for p in (run_dir / "logs").glob("segment-*")),
+                      key=lambda pair: pair[0]["started_utc"])
+    for settings, segment in segments:
         start = settings["starting_step"]
         # A resumed branch supersedes any logged work after its checkpoint.
         episodes = [row for row in episodes if row["total_timesteps"] <= start]
@@ -46,7 +49,7 @@ def plot_run(run_dir):
         if progress.exists():
             metrics.extend(row for row in read_csv(progress) if row.get("time/total_timesteps"))
 
-    output = Path("figures")
+    output = ROOT / "figures"
     output.mkdir(parents=True, exist_ok=True)
     write_csv(run_dir / "episodes.csv", episodes,
               ["total_timesteps", "episode_reward", "episode_length", "segment_seconds"])
@@ -83,10 +86,16 @@ def plot_run(run_dir):
         axis.grid(alpha=0.2)
     fig.suptitle("DQN training diagnostics (exploratory training policy)")
     fig.tight_layout()
-    fig.savefig(output / f"{run_dir.name}_training_curves.png", dpi=180)
-    fig.savefig(output / f"{run_dir.name}_training_curves.pdf")
+    paths = [output / f"{run_dir.name}_training_curves.{ext}" for ext in ("png", "pdf")]
+    fig.savefig(paths[0], dpi=180)
+    fig.savefig(paths[1])
     plt.close(fig)
     print(f"Saved combined CSVs under {run_dir} and graphs under {output}", flush=True)
+    return paths
+
+
+def plot() -> list[Path]:
+    return plot_run(ROOT / "models" / "dqn_3m")
 
 
 if __name__ == "__main__":
