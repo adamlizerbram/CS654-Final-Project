@@ -13,11 +13,25 @@ Everything that picks an action. Every agent implements `act(env, obs) -> int` a
 ## DQN
 
 ```bash
-python -m agents.train_dqn --seed 0                                                  # 20k steps -> models/final/dqn_20k/dqn_seed0.zip
-python -m agents.train_dqn --seed 0 --steps 3000000 --output-dir models/final/dqn_3m  # longer run
+python -m agents.train_dqn --seed 0                                                     # 20k steps -> models/final/dqn_20k/
+python -m agents.train_dqn --seed 0 --steps 3000000 --output-dir models/dqn_3m_rerun     # how models/dqn_3m was trained
+python -m agents.train_dqn --seed 0 --steps 3000000 --output-dir models/dqn_3m_rerun \
+  --resume models/dqn_3m_rerun/checkpoints_seed0/step_000050000                         # resume an interrupted run
 ```
 
-Settings follow the [highway-env DQN quickstart](https://highway-env.farama.org/quickstart). Training seeds come from `configs/seeds.yaml` (`dqn_train`). Trained checkpoints are on [Hugging Face](https://huggingface.co/adamlizerbram/cs654-final-project); see [Checkpoints](../README.md#checkpoints).
+Settings follow the [highway-env DQN quickstart](https://highway-env.farama.org/quickstart). Training seeds come from `configs/seeds.yaml` (`dqn_train`).
+
+Each run writes into its output directory:
+
+| Path | Contents |
+|---|---|
+| `dqn_seedN.zip` | Final model |
+| `logs/segment-*/` | `episodes.monitor.csv` (every training episode), `progress.csv` (loss, exploration, speed), `settings.json` (env, hyperparameters, versions) |
+| `checkpoints_seedN/step_*/` | Model and replay buffer every `--checkpoint-every` steps (default 50,000) |
+
+A resumed run must use the checkpoint's original `--seed` and `--steps`; it starts a new episode, so it does not exactly reproduce an uninterrupted run. When training ends, the script draws the training curves (see [figures/README.md](../figures/README.md)).
+
+The 3M-step run is committed in [`models/dqn_3m/`](../models/dqn_3m) (model and logs); see [Checkpoints](../README.md#checkpoints).
 
 ## Laya agent
 

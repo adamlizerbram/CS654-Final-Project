@@ -75,7 +75,7 @@ set -a; source .env; set +a     # load it; once per terminal
 
 ## Checkpoints
 
-All trained weights are on Hugging Face at [adamlizerbram/cs654-final-project](https://huggingface.co/adamlizerbram/cs654-final-project) (Apache-2.0). Download them all into `models/final/`, where the configs expect them:
+The 3M-step DQN ships with the repo in [`models/dqn_3m/`](models/dqn_3m), with its training logs. All weights, including that one, are on Hugging Face at [adamlizerbram/cs654-final-project](https://huggingface.co/adamlizerbram/cs654-final-project) (Apache-2.0). Download them into `models/final/`, where the configs expect them:
 
 ```bash
 hf download adamlizerbram/cs654-final-project --local-dir models/final
@@ -83,7 +83,7 @@ hf download adamlizerbram/cs654-final-project --local-dir models/final
 
 | Path | Model | Used for |
 |---|---|---|
-| `dqn_3m/dqn_seed0.zip` | DQN, 3M steps, seed 0 | **Recommended.** The headline results above |
+| `dqn_3m/dqn_seed0.zip` | DQN, 3M steps, seed 0; also in the repo at `models/dqn_3m/` | **Recommended.** The headline results above |
 | `dqn_20k/dqn_seed{0..4}.zip` | DQN, 20k steps, seeds 0–4 | The earlier benchmark in `results/summary.csv` and the 20k-step diagnostics |
 | `laya-highway/` | Laya fine-tuned for driving safety and action choice | Fine-tuned Laya agent and shield |
 
@@ -100,6 +100,7 @@ Laya can also load straight from the Hub: `laya.load("adamlizerbram/cs654-final-
 ├── configs/       # env settings, seed ranges, benchmark matrix
 ├── figures/       # plotting scripts and the report figures
 ├── results/       # episode and summary CSVs behind every figure
+├── models/dqn_3m/ # 3M-step DQN: weights and training logs
 ├── examples/      # mock shield demo (no models needed)
 ├── tests/         # unit tests (pytest)
 ├── docs/plan.md   # the project plan and work split we followed
@@ -107,7 +108,7 @@ Laya can also load straight from the Hub: `laya.load("adamlizerbram/cs654-final-
 └── environment.yml
 ```
 
-`models/`, `data/`, `videos/` and `logs/` are git-ignored; weights live on Hugging Face.
+`models/` is git-ignored except the 3M-step run in `models/dqn_3m/`; the other weights live on Hugging Face. `data/`, `videos/` and `logs/` are git-ignored.
 
 ## Where to go next
 
