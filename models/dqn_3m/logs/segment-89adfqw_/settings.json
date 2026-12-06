@@ -1,0 +1,60 @@
+{
+  "started_utc": "2026-11-30T00:17:31.393711+00:00",
+  "seed": 0,
+  "target_steps": 3000000,
+  "starting_step": 0,
+  "checkpoint_every": 50000,
+  "resume_from": null,
+  "environment": {
+    "id": "highway-fast-v0",
+    "config": {
+      "observation": {
+        "type": "Kinematics"
+      },
+      "action": {
+        "type": "DiscreteMetaAction"
+      },
+      "simulation_frequency": 5,
+      "policy_frequency": 1,
+      "lanes_count": 3,
+      "vehicles_count": 20,
+      "vehicles_density": 1,
+      "duration": 30,
+      "ego_spacing": 1.5,
+      "collision_reward": -1,
+      "right_lane_reward": 0.1,
+      "high_speed_reward": 0.4,
+      "lane_change_reward": 0,
+      "reward_speed_range": [
+        20,
+        30
+      ],
+      "normalize_reward": true,
+      "offroad_terminal": false
+    }
+  },
+  "versions": {
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "highway-env": "1.12.1"
+  },
+  "dqn": {
+    "learning_rate": 0.0005,
+    "buffer_size": 15000,
+    "learning_starts": 200,
+    "batch_size": 32,
+    "gamma": 0.8,
+    "gradient_steps": 1,
+    "target_update_interval": 50,
+    "exploration_fraction": 0.1,
+    "exploration_initial_eps": 1.0,
+    "exploration_final_eps": 0.05
+  },
+  "network": [
+    256,
+    256
+  ],
+  "device": "cpu",
+  "train_freq": "TrainFreq(frequency=1, unit=<TrainFrequencyUnit.STEP: 'step'>)"
+}
