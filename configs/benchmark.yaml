@@ -21,9 +21,9 @@ conditions:
     agent_spec: agents.dqn_agent:DQNAgent
     model_seeds: [0, 1, 2, 3, 4]
     requires_paths:
-      - "models/final/dqn_seed{model_seed}.zip"
+      - "models/final/dqn_20k/dqn_seed{model_seed}.zip"
     kwargs:
-      model_path: "models/final/dqn_seed{model_seed}.zip"
+      model_path: "models/final/dqn_20k/dqn_seed{model_seed}.zip"
 
   - method: laya_zeroshot
     enabled: true
@@ -45,9 +45,9 @@ conditions:
     model_seeds: [0, 1, 2, 3, 4]
     thresholds: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
     requires_paths:
-      - "models/final/dqn_seed{model_seed}.zip"
+      - "models/final/dqn_20k/dqn_seed{model_seed}.zip"
     kwargs:
-      dqn_path: "models/final/dqn_seed{model_seed}.zip"
+      dqn_path: "models/final/dqn_20k/dqn_seed{model_seed}.zip"
       laya_model: "convaiinnovations/laya"
       threshold: "{threshold}"
 
@@ -57,9 +57,9 @@ conditions:
     model_seeds: [0, 1, 2, 3, 4]
     thresholds: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
     requires_paths:
-      - "models/final/dqn_seed{model_seed}.zip"
+      - "models/final/dqn_20k/dqn_seed{model_seed}.zip"
       - "models/final/laya-highway"
     kwargs:
-      dqn_path: "models/final/dqn_seed{model_seed}.zip"
+      dqn_path: "models/final/dqn_20k/dqn_seed{model_seed}.zip"
       laya_model: "models/final/laya-highway"
       threshold: "{threshold}"

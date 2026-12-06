@@ -17,7 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description="Train DQN on the shared highway environment.")
     parser.add_argument("--seed", type=int, choices=load_yaml("seeds.yaml")["dqn_train"], default=0)
     parser.add_argument("--steps", type=int, default=20_000)
-    parser.add_argument("--output-dir", type=Path, default=Path("models/final"))
+    parser.add_argument("--output-dir", type=Path, default=Path("models/final/dqn_20k"))
     args = parser.parse_args()
     if args.steps < 1:
         parser.error("--steps must be positive")
