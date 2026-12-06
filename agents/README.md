@@ -1,4 +1,37 @@
-# Track 5 safety shield
+# Agents
+
+Everything that picks an action. Every agent implements `act(env, obs) -> int` and a `name` ([base.py](base.py)), so the evaluator in [`eval/`](../eval/README.md) runs any of them.
+
+| File | Purpose |
+|---|---|
+| `base.py` | The `Agent` interface |
+| `train_dqn.py` | Trains one Stable-Baselines3 DQN on the shared env |
+| `dqn_agent.py` | Loads a trained DQN; greedy actions and ranked Q-values |
+| `laya_agent.py` | Laya as a driving policy: asks the action-choice question each step |
+| `laya_shield.py` | DQN proposes, Laya vetoes: the safety shield |
+
+## DQN
+
+```bash
+python -m agents.train_dqn --seed 0                                                  # 20k steps -> models/final/dqn_20k/dqn_seed0.zip
+python -m agents.train_dqn --seed 0 --steps 3000000 --output-dir models/final/dqn_3m  # longer run
+```
+
+Settings follow the [highway-env DQN quickstart](https://highway-env.farama.org/quickstart). Training seeds come from `configs/seeds.yaml` (`dqn_train`). Trained checkpoints are on [Hugging Face](https://huggingface.co/adamlizerbram/cs654-final-project); see [Checkpoints](../README.md#checkpoints).
+
+## Laya agent
+
+`LayaAgent(model_name, prompt=...)` describes the state as text and returns Laya's top action. `prompt` picks a variant from [`laya_tools/zeroshot_prompts.py`](../laya_tools/zeroshot_prompts.py):
+
+| Prompt | What it adds |
+|---|---|
+| `baseline` (default) | The fixed state description the fine-tuned model was trained on |
+| `rules` | Plain-language driving rules |
+| `per_action` | For each option, the gap and collision time in the lane it leads to |
+
+The fine-tuned model expects `baseline`. Compare prompts on validation seeds with `python -m laya_tools.tune_zeroshot_prompts`.
+
+## Safety shield
 
 `agents.laya_shield:LayaShieldAgent` implements `act(env, obs) -> int` and
 the evaluator's `threshold`, `overrides`, `last_override`, and `reset()` hooks.
@@ -28,11 +61,13 @@ useful candidates for later experiments, not established operating points.
 
 Run focused tests from the project root:
 
-```sh
-python -m unittest discover -s tests -p 'test_laya_shield.py' -v
+```bash
+python -m pytest tests/test_laya_shield.py -v
 ```
 
-## 3M DQN matched evaluation
+## Shield evaluations
+
+### 3M-step DQN matched evaluation
 
 On the SDSU JupyterHub cluster, source revision
 `0439697aa1f2d2069051db49cbee8c36368f7c18` evaluated Noah's 3M-step DQN
@@ -81,7 +116,7 @@ The measured files are `results/track5_3m_0439697_final_v1_episodes.csv`,
 `results/track5_3m_0439697_final_v1_summary.csv`. Rebuild the driving-outcome
 and intervention figures with `python -m figures.track5_3m_final`.
 
-## Real-model integration regression
+### Real-model integration regression (20k-step DQN)
 
 On the SDSU JupyterHub cluster, source revision `0423d1eaaa186b9cac9b7880d63995f7c60e3885`
 ran Noah's SB3 DQN seed 0 checkpoint with Adam's fine-tuned Laya on the shared
@@ -117,7 +152,7 @@ The measured records are `results/track5_regression_episodes.csv` and
 is not a statistical reproduction of the larger `results/summary.csv`
 benchmark.
 
-## Matched real-model diagnostic
+### Matched real-model diagnostic (20k-step DQN)
 
 On the SDSU JupyterHub cluster, the same source revision ran 150 episodes using `highway-fast-v0`:
 three independently trained DQN checkpoints (training seeds 0, 1 and 2), each
