@@ -14,7 +14,7 @@ SUMMARY = ROOT / "results" / "summary_track5_regression.csv"
 OUTPUT = ROOT / "figures" / "track5_regression.png"
 
 
-def main():
+def plot() -> list[Path]:
     with SUMMARY.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     expected = [("dqn", ""), ("shield_finetuned", "0.05"),
@@ -48,7 +48,8 @@ def main():
         fig.savefig(OUTPUT, dpi=200)
     finally:
         plt.close(fig)
+    return [OUTPUT]
 
 
 if __name__ == "__main__":
-    main()
+    plot()
