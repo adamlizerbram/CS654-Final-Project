@@ -28,6 +28,6 @@ python -m figures.track5_threshold_analysis --finetuned models/final/laya-highwa
 
 ## Notes
 
-- **Zero-shot Laya bar in `crash_rate_comparison.png`:** the 57% crash rate of the `per_action` prompt is hard-coded from [docs/plan.md](../docs/plan.md) (Track 3 results); no episode CSV backs it yet.
+- **Laya `per_action` bars:** zero-shot from `results/summary_laya_per_action.csv`, fine-tuned from `results/summary_laya_finetuned_per_action.csv`. Both are 100 eval episodes from `python -m eval.evaluate --agent-spec agents.laya_agent:LayaAgent --agent-kwargs '{"prompt": "per_action"}'`; the fine-tuned run adds `"model_name": "models/final/laya-highway"`.
 - **Training curves:** `dqn_training.py` reads the run's logs and also writes combined `episodes.csv` and `training_metrics.csv` into the run directory (git-ignored). For another run: `python -m figures.dqn_training --run-dir models/<run>` writes `figures/<run>_training_curves.png/.pdf`. They show the exploring training policy, not the deterministic evaluation in `results/summary_dqn_3m.csv`.
 - `plot_synthetic_crash_speed.py` plots the synthetic test fixture to check the reporting pipeline; not a result.
