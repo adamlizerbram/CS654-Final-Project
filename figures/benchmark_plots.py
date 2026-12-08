@@ -11,6 +11,8 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SUMMARY_CSV = REPO_ROOT / "results" / "summary.csv"
 MATCHED_3M_CSV = REPO_ROOT / "results" / "track5_3m_0439697_final_v1_summary.csv"
+PER_ACTION_CSV = REPO_ROOT / "results" / "summary_laya_per_action.csv"
+FT_PER_ACTION_CSV = REPO_ROOT / "results" / "summary_laya_finetuned_per_action.csv"
 CRASH_RATE_PNG = REPO_ROOT / "figures" / "crash_rate_comparison.png"
 DISTANCE_SPEED_PNG = REPO_ROOT / "figures" / "distance_and_speed.png"
 THRESHOLD_SWEEP_PNG = REPO_ROOT / "figures" / "threshold_sweep.png"
@@ -27,14 +29,12 @@ def _f(row: dict[str, Any], key: str) -> float:
 
 def _comparison_rows(rows: list[dict[str, Any]]) -> list[tuple[str, dict[str, Any], str]]:
     by_key = {(r["method"], r["threshold"]): r for r in rows}
-    # docs/plan.md, Track 3 results (Nov 29), reports 57 crashes in 100 eval episodes.
-    # The tuned prompt's distance and speed are not reported there.
-    by_key[("laya_per_action", "")] = {"crash_rate_mean": "0.57"}
     specs = [
-        ("Laya (Zero-Shot, per_action)", ("laya_per_action", ""), "#ef4444"),
+        ("Laya (Zero-Shot, per_action)", ("laya_zeroshot_per_action", ""), "#ef4444"),
         ("Random Baseline", ("random", ""), "#94a3b8"),
         ("3M DQN + Zero-Shot Shield (0.50)", ("shield_zeroshot", "0.5"), "#f97316"),
         ("Laya (Fine-Tuned)", ("laya_finetuned", ""), "#3b82f6"),
+        ("Laya (Fine-Tuned, per_action)", ("laya_finetuned_per_action", ""), "#6366f1"),
         ("3M DQN Alone", ("dqn_3m", ""), "#0ea5e9"),
         ("3M DQN + Fine-Tuned Shield (0.50)", ("shield_finetuned", "0.5"), "#22c55e"),
     ]
@@ -183,6 +183,8 @@ def plot() -> Path:
     matched_rows = _load_summary(MATCHED_3M_CSV)
     comparison_rows = [row for row in original_rows if row["method"] in ("random", "laya_finetuned")]
     comparison_rows += matched_rows
+    comparison_rows += _load_summary(PER_ACTION_CSV)
+    comparison_rows += _load_summary(FT_PER_ACTION_CSV)
     plot_crash_rate_bars(comparison_rows)
     plot_distance_and_speed(comparison_rows)
     return plot_threshold_sweep(matched_rows)
